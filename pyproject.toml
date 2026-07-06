@@ -1,0 +1,20 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "macos-say-server"
+version = "0.1.0"
+description = "Expose macOS say as an HTTP server that provides text-to-speech audio generation."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+	"fastapi[standard]>=0.116.0",
+	"uvicorn>=0.35.0"
+]
+
+[project.scripts]
+macos-say-server = "macos_say_server.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/macos_say_server"]
